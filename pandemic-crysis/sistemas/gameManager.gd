@@ -24,7 +24,7 @@ const CUSTO_TERMINAL: int = 1200
 const METAS_POR_SEMANA: Array = [4, 5, 6, 9]
 const MANUTENCAO_POR_SEMANA: Array = [120, 180, 260, 380]
 const FOLGA_POR_SEMANA: Array = [4, 4, 4, 6]
-const CHANCE_CRISE_POR_SEMANA: Array = [0.0, 0.12, 0.3, 0.6]
+const CHANCE_CRISE_POR_SEMANA: Array = [0.0, 0.10, 0.22, 0.40]
 
 const PENALIDADE_BASE: int = 40
 const PENALIDADE_FRACAO: float = 0.8
