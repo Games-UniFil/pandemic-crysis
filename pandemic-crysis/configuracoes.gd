@@ -47,7 +47,7 @@ func _ready() -> void:
 	coluna.add_child(tela_cheia)
 
 	var controles := Label.new()
-	controles.text = "Atalhos na triagem:  1 a 9 = diagnóstico  |  E = exame  |  M = manual  |  Enter = encerrar turno"
+	controles.text = "Atalhos na triagem:  1 a 9 e 0 = diagnóstico  |  E = exame  |  M = manual  |  Enter = encerrar turno"
 	controles.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	controles.modulate = Color(0.7, 0.75, 0.8)
 	coluna.add_child(controles)

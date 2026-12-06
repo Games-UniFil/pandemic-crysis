@@ -104,11 +104,16 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	var tecla: int = event.keycode
 
-	if tecla >= KEY_1 and tecla <= KEY_9 and grid_diagnosticos.visible:
-		var indice: int = tecla - KEY_1
+	var indice_tecla: int = -1
+	if tecla >= KEY_1 and tecla <= KEY_9:
+		indice_tecla = tecla - KEY_1
+	elif tecla == KEY_0:
+		indice_tecla = 9
+
+	if indice_tecla >= 0:
 		var botoes: Array = grid_diagnosticos.get_children()
-		if indice < botoes.size():
-			botoes[indice].pressed.emit()
+		if grid_diagnosticos.visible and indice_tecla < botoes.size():
+			botoes[indice_tecla].pressed.emit()
 			accept_event()
 	elif tecla == KEY_M:
 		_abrir_manual()
@@ -323,7 +328,7 @@ func _montar_guia() -> String:
 	linhas.append("[b]ATENDIMENTO[/b]")
 	linhas.append("-  Leia o prontuário: o paciente relata só parte dos sintomas e, às vezes, queixas sem relação com a doença.")
 	linhas.append("-  Exame (E): revela mais um sintoma por R$ %d." % GameManager.CUSTO_EXAME)
-	linhas.append("-  Diagnóstico: clique no botão ou use as teclas 1 a 9. Acertar rende dinheiro; errar gera multa proporcional à gravidade da doença.")
+	linhas.append("-  Diagnóstico: clique no botão ou use as teclas numéricas (1 a 9 e 0 para o décimo botão). Acertar rende dinheiro; errar gera multa proporcional à gravidade da doença.")
 	linhas.append("-  Você pode encerrar o turno (Enter) quando quiser, mas a fila diária de pacientes é limitada.")
 	linhas.append("")
 	linhas.append("[b]DINHEIRO E METAS[/b]")
@@ -444,6 +449,8 @@ func _montar_botoes_diagnostico() -> void:
 		var botao := Button.new()
 		if indice <= 9:
 			botao.text = "%d. %s" % [indice, doenca.nome]
+		elif indice == 10:
+			botao.text = "0. %s" % doenca.nome
 		else:
 			botao.text = doenca.nome
 		botao.custom_minimum_size = Vector2(0, 44)
