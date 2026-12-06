@@ -6,6 +6,10 @@
 script = ExtResource("1_rmwxd")
 nome = "Pneumonia"
 sintomas = Array[String](["Febre", "Tosse", "Falta de ar", "Dor no peito"])
-recompensa_financeira = 400
+recompensa_financeira = 110
 semana_de_aparicao = 2
+exige_internacao = true
+dias_internacao = 2
+candidata_pandemia = false
+descricao = "Infecção que inflama os pulmões. Os casos moderados exigem internação e o tratamento precoce reduz complicações."
 metadata/_custom_type_script = "uid://b4soub18wtfet"

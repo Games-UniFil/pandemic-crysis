@@ -6,6 +6,10 @@
 script = ExtResource("1_d3r0y")
 nome = "Leptospirose"
 sintomas = Array[String](["Febre", "Dor no corpo", "Dor na panturrilha", "Olhos amarelados"])
-recompensa_financeira = 450
+recompensa_financeira = 130
 semana_de_aparicao = 2
+exige_internacao = true
+dias_internacao = 3
+candidata_pandemia = false
+descricao = "Causada por bactéria presente na urina de ratos, comum após enchentes. Evitar contato com água de enchente é essencial."
 metadata/_custom_type_script = "uid://b4soub18wtfet"

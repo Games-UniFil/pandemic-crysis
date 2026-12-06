@@ -1,69 +1,72 @@
 extends Control
 
-const CUSTO_LEITOS: int = 500
-const CUSTO_TREINAMENTO: int = 750
-const CUSTO_TERMINAL: int = 1000
-
 @onready var btn_leitos: Button = %AmpliarLeitosButton
 @onready var btn_treinamento: Button = %TreinarFuncionariosButton
-@onready var btn_terminal: Button = %ButtModernizarTerminalButtonon
+@onready var btn_terminal: Button = %ModernizarTerminalButton
 
-
-func _ready():
+func _ready() -> void:
+	for botao: Button in [btn_leitos, btn_treinamento, btn_terminal]:
+		botao.add_theme_color_override("font_disabled_color", Color(0.6, 0.62, 0.66))
 	_atualizar_tela()
 
-
 func _atualizar_tela() -> void:
-	%Saldo.text = "SALDO: $" + str(GameManager.caixa_hospital)
+	%Saldo.text = "SALDO: R$ %d     |     LEITOS OCUPADOS: %d / %d" % [
+		GameManager.caixa_hospital,
+		GameManager.internacoes.size(),
+		GameManager.limite_de_leitos
+	]
 
-	var extras: int = GameManager.limite_de_leitos - GameManager.LEITOS_INICIAIS
-	btn_leitos.text = "Ampliar Leitos ($%d)  -  hoje: +%d pacientes por dia" % [CUSTO_LEITOS, extras]
-	btn_leitos.disabled = not _pode_comprar("ampliar_leitos", CUSTO_LEITOS)
-	if not GameManager.upgrade_disponivel("ampliar_leitos"):
-		btn_leitos.text = "Ampliar Leitos  -  capacidade máxima atingida"
+	var custo_leitos: int = GameManager.custo_upgrade("ampliar_leitos")
+	if custo_leitos < 0:
+		btn_leitos.text = "Ampliar Leitos\ncapacidade máxima atingida (%d leitos)" % GameManager.limite_de_leitos
+		btn_leitos.disabled = true
+	else:
+		btn_leitos.text = "Ampliar Leitos (R$ %d)\nde %d para %d leitos: mais internações ao mesmo tempo" % [
+			custo_leitos,
+			GameManager.limite_de_leitos,
+			GameManager.limite_de_leitos + GameManager.LEITOS_POR_COMPRA
+		]
+		btn_leitos.disabled = GameManager.caixa_hospital < custo_leitos
 
-	var custo_exame: int = max(10, int(round(50 * GameManager.bonus_velocidade_exame)))
-	btn_treinamento.text = "Treinar Funcionários ($%d)  -  exame hoje: $%d" % [CUSTO_TREINAMENTO, custo_exame]
-	btn_treinamento.disabled = not _pode_comprar("treinar_funcionarios", CUSTO_TREINAMENTO)
-	if not GameManager.upgrade_disponivel("treinar_funcionarios"):
-		btn_treinamento.text = "Treinar Funcionários  -  equipe no máximo"
+	var custo_treino: int = GameManager.custo_upgrade("treinar_funcionarios")
+	if custo_treino < 0:
+		btn_treinamento.text = "Treinar Funcionários\nequipe no nível máximo (%d de %d)" % [
+			GameManager.nivel_treinamento, GameManager.NIVEL_MAXIMO_TREINO
+		]
+		btn_treinamento.disabled = true
+	else:
+		btn_treinamento.text = "Treinar Funcionários - nível %d de %d (R$ %d)\nleitos liberam 1 dia antes  |  +%d s por paciente na pandemia" % [
+			GameManager.nivel_treinamento + 1,
+			GameManager.NIVEL_MAXIMO_TREINO,
+			custo_treino,
+			int(GameManager.TEMPO_POR_NIVEL_TREINO)
+		]
+		btn_treinamento.disabled = GameManager.caixa_hospital < custo_treino
 
 	if GameManager.terminal_modernizado:
-		btn_terminal.text = "Terminal Modernizado  -  já adquirido"
+		btn_terminal.text = "Terminal Modernizado\njá adquirido"
 		btn_terminal.disabled = true
 	else:
-		btn_terminal.text = "Modernizar Terminal ($%d)  -  revela 1 sintoma a mais" % CUSTO_TERMINAL
-		btn_terminal.disabled = not _pode_comprar("modernizar_terminal", CUSTO_TERMINAL)
+		btn_terminal.text = "Modernizar Terminal (R$ %d)\nrevela 1 sintoma a mais em cada ficha" % GameManager.CUSTO_TERMINAL
+		btn_terminal.disabled = GameManager.caixa_hospital < GameManager.CUSTO_TERMINAL
 
-
-func _pode_comprar(tipo: String, custo: int) -> bool:
-	return GameManager.upgrade_disponivel(tipo) and GameManager.caixa_hospital >= custo
-
-
-func _on_ampliar_leitos_button_pressed():
-	if GameManager.comprar_upgrade("ampliar_leitos", CUSTO_LEITOS):
+func _comprar(tipo: String) -> void:
+	if GameManager.comprar_upgrade(tipo):
+		AudioManager.tocar("moeda")
+		GameManager.salvar_partida("loja")
 		_atualizar_tela()
+	else:
+		AudioManager.tocar("erro")
 
+func _on_ampliar_leitos_button_pressed() -> void:
+	_comprar("ampliar_leitos")
 
-func _on_treinar_funcionarios_button_pressed():
-	if GameManager.comprar_upgrade("treinar_funcionarios", CUSTO_TREINAMENTO):
-		_atualizar_tela()
+func _on_treinar_funcionarios_button_pressed() -> void:
+	_comprar("treinar_funcionarios")
 
-
-func _on_modernizar_terminal_button_pressed():
-	if GameManager.comprar_upgrade("modernizar_terminal", CUSTO_TERMINAL):
-		_atualizar_tela()
-
+func _on_modernizar_terminal_button_pressed() -> void:
+	_comprar("modernizar_terminal")
 
 func _on_proximo_dia_pressed() -> void:
-	GameManager.salvar_partida()
-	TimeManager.avancar_dia()
-
-	if TimeManager.dias_totais_jogados > TimeManager.LIMITE_DIAS_TOTAIS:
-		get_tree().change_scene_to_file("res://Vitoria.tscn")
-		return
-	get_tree().change_scene_to_file("res://Triagem.tscn")
-
-
-func _on_button_pressed() -> void:
-	pass
+	AudioManager.tocar("clique")
+	GameManager.iniciar_proximo_dia()

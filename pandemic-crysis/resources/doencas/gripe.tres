@@ -6,6 +6,10 @@
 script = ExtResource("1_clshl")
 nome = "Gripe"
 sintomas = Array[String](["Febre", "Tosse", "Coriza", "Dor no corpo"])
-recompensa_financeira = 150
+recompensa_financeira = 70
 semana_de_aparicao = 1
+exige_internacao = false
+dias_internacao = 0
+candidata_pandemia = false
+descricao = "Infecção viral respiratória muito comum, transmitida por gotículas. A vacina anual e o repouso reduzem os impactos."
 metadata/_custom_type_script = "uid://b4soub18wtfet"

@@ -6,6 +6,10 @@
 script = ExtResource("1_n4tty")
 nome = "Diabetes"
 sintomas = Array[String](["Perda de peso", "Náusea", "Muita sede", "Fome constante"])
-recompensa_financeira = 300
+recompensa_financeira = 110
 semana_de_aparicao = 3
+exige_internacao = false
+dias_internacao = 0
+candidata_pandemia = false
+descricao = "Doença metabólica ligada ao excesso de açúcar no sangue. Alimentação, atividade física e acompanhamento contínuo evitam complicações."
 metadata/_custom_type_script = "uid://b4soub18wtfet"

@@ -1,39 +1,43 @@
-PANDEMIC CRYSIS - conclusão da campanha + layout da loja
-========================================================
+# Pandemic Crysis
 
-ARQUIVOS NOVOS (2)
-  Vitoria.tscn
-  vitoria.gd
+Jogo de triagem hospitalar feito em Godot 4.
 
-ARQUIVOS ALTERADOS (2)
-  LojaDeUpgrades.tscn
-  loja_de_upgrades.gd
+## Fechamento do jogo: o que mudou
 
-1. TELA DE CONCLUSÃO DA CAMPANHA
-   Antes, passar dos 21 dias não levava a lugar nenhum: o botão "Avançar
-   para o Próximo Dia" não fazia nada e o jogador ficava parado na loja.
-   Agora o jogo encaminha para a tela de conclusão, com os dias
-   sobrevividos, o caixa final como pontuação e uma avaliação:
+**Economia**
+- A meta diária agora conta diagnósticos corretos, não pacientes atendidos.
+- Recompensas menores, exame a R$ 30, multa de erro = R$ 40 + 80% da recompensa da doença, manutenção crescente por semana (120 / 180 / 260 / 380).
+- Existe um teto oculto de pacientes por dia (meta + folga).
+- Três dias seguidos sem cumprir a meta interditam o hospital.
 
-     até 1.500      Sobrevivência no limite dos recursos
-     1.500 a 3.999  Operação mantida com dificuldade
-     4.000 a 7.999  Hospital estável e bem administrado
-     8.000 ou mais  Excelência em gestão hospitalar
+**Campanha de 28 dias**
+- A semana 4 virou a pandemia: doença da crise sorteada a cada campanha, tempo limite por paciente e meta maior.
+- A doença da crise (Sarampo, Tuberculose ou Ebola) aparece rara na semana 2, forte na 3 e domina a 4. Boletim no dia 1 de cada semana.
+- Doenças entram em ritmo 3 / 6 / 8 / 10.
 
-   O save é apagado, como nas derrotas.
+**Atendimento**
+- O paciente relata de 1 até (total - 2) sintomas, e pode relatar um sintoma "ruído" sem relação com doença nenhuma.
+- Exame (E) revela mais um sintoma.
+- Doenças graves exigem internação e ocupam um leito por alguns dias. Sem leito, o paciente é transferido e a recompensa cai pela metade.
 
-   PARA TESTAR SEM JOGAR 21 DIAS: em sistemas/timeManager.gd troque
-   const LIMITE_DIAS_TOTAIS: int = 21  por  int = 2, jogue dois dias,
-   confirme a tela e devolva o valor para 21.
+**Manual e Caderno de Casos**
+- O manual explica as regras, sem listar sintomas.
+- O Caderno de Casos guarda só os sintomas que você já observou em cada doença atendida (nunca a lista completa), mais uma nota educativa sem sintomas.
+- O relatório do dia permite pular a loja e ir direto para o próximo dia.
 
-2. LAYOUT DA LOJA
-   Os botões estavam com posição e largura fixas, cada um de um tamanho,
-   e a fonte 32 não comportava os textos que a loja agora mostra em tempo
-   de execução (ex: "exame hoje: $40"), que ficariam cortados.
-   A tela foi remontada com contêineres: título e saldo centralizados,
-   os três botões de upgrade com a mesma largura, e o botão de avançar
-   centralizado embaixo. Agora a tela se adapta sozinha a qualquer
-   resolução e a textos de qualquer tamanho.
+**Upgrades**
+- Ampliar Leitos: 4 até 10 leitos (3 níveis).
+- Treinar Funcionários (3 níveis): leitos liberam 1 dia antes por nível e +6 s por paciente na pandemia.
+- Modernizar Terminal: +1 sintoma revelado por ficha.
 
-   Os nomes dos nós e as conexões de sinal foram preservados - nenhuma
-   função do script mudou de nome.
+**Finais**
+- Falência, interdição, e 3 finais de campanha (Excelente, Bom, Amargo) por precisão geral e na pandemia.
+
+**Extras**
+- Seleção de dificuldade (Fácil / Normal / Difícil), tela de Configurações (volume, tela cheia), efeitos sonoros gerados por código.
+- Save por fase (triagem ou loja), salvo a cada paciente.
+- Carregamento das doenças compatível com exportação (`.tres.remap`).
+- Removidos arquivos de teste e comentários soltos.
+
+## Para testar
+Abra `pandemic-crysis/project.godot` no Godot 4.x (Project > Reload se pedir reimportação) e rode.

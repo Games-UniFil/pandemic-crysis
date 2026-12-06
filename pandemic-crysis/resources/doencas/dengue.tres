@@ -6,5 +6,9 @@
 script = ExtResource("1_opgvp")
 nome = "Dengue"
 sintomas = Array[String](["Febre", "Dor no corpo", "Dor atrás dos olhos", "Manchas vermelhas na pele"])
-recompensa_financeira = 250
+recompensa_financeira = 90
 semana_de_aparicao = 1
+exige_internacao = false
+dias_internacao = 0
+candidata_pandemia = false
+descricao = "Doença viral transmitida pelo mosquito Aedes aegypti. Eliminar focos de água parada é a melhor prevenção."

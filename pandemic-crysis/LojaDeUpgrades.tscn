@@ -76,7 +76,7 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 20
 text = "TREINAR FUNCIONÁRIOS"
 
-[node name="ButtModernizarTerminalButtonon" type="Button" parent="Margem/Coluna/CentroBotoes/Botoes"]
+[node name="ModernizarTerminalButton" type="Button" parent="Margem/Coluna/CentroBotoes/Botoes"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 58)
 layout_mode = 2
@@ -99,5 +99,5 @@ text = "Avançar para o Próximo Dia"
 
 [connection signal="pressed" from="Margem/Coluna/CentroBotoes/Botoes/AmpliarLeitosButton" to="." method="_on_ampliar_leitos_button_pressed"]
 [connection signal="pressed" from="Margem/Coluna/CentroBotoes/Botoes/TreinarFuncionariosButton" to="." method="_on_treinar_funcionarios_button_pressed"]
-[connection signal="pressed" from="Margem/Coluna/CentroBotoes/Botoes/ButtModernizarTerminalButtonon" to="." method="_on_modernizar_terminal_button_pressed"]
+[connection signal="pressed" from="Margem/Coluna/CentroBotoes/Botoes/ModernizarTerminalButton" to="." method="_on_modernizar_terminal_button_pressed"]
 [connection signal="pressed" from="Margem/Coluna/CentroAvancar/Button" to="." method="_on_proximo_dia_pressed"]

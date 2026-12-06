@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 GameManager="*uid://beab65t1inbu5"
 TimeManager="*uid://bphfbxrttsk0l"
+AudioManager="*res://sistemas/audioManager.gd"
 
 [display]
 
